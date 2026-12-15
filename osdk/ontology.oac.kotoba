@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-mda
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mdamarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-mda")
+  (:iri-base "https://itonami.cloud/ns/mda-market-entry-compliance#")
+
+  (class :mda-market-entry-compliance/ProcurementTender
+    (:extends [:kotoba/Resource])
+    (:implements [:mda-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mda-market-entry-compliance/tenderId)
+    (:required [:mda-market-entry-compliance/tenderId :mda-market-entry-compliance/tenderTitle :mda-market-entry-compliance/budgetValueMoldovanLei :mda-market-entry-compliance/publicationDate :mda-market-entry-compliance/deadlineDate :mda-market-entry-compliance/isElectronic :mda-market-entry-compliance/operatorId])
+    (:invariant "An OperatorEntity's isInterdicted flag MUST be recomputed independently by the ComplianceGovernor from the authoritative Lista de interdicți")
+    (:meaning "Governance invariant"))
+
+  (class :mda-market-entry-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:mda-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mda-market-entry-compliance/operatorId)
+    (:required [:mda-market-entry-compliance/operatorId :mda-market-entry-compliance/legalName :mda-market-entry-compliance/iso3166Code :mda-market-entry-compliance/registrationDate :mda-market-entry-compliance/isInterdicted :mda-market-entry-compliance/taxStatus :mda-market-entry-compliance/governorId])
+    (:invariant "MarketEntryPhase records MUST maintain a strictly monotonically increasing sequenceOrder with no gaps; phases cannot be skipped or reordered")
+    (:meaning "Workflow invariant"))
+
+  (class :mda-market-entry-compliance/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:mda-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mda-market-entry-compliance/governorId)
+    (:required [:mda-market-entry-compliance/governorId :mda-market-entry-compliance/governorVersion :mda-market-entry-compliance/lastAuditTimestamp :mda-market-entry-compliance/interdictionListSource :mda-market-entry-compliance/isEnforcing])
+    (:invariant "A StatuteProvision with isAmended=true MUST NOT be referenced as the active governing provision by any ComplianceGovernor enforcement link w")
+    (:meaning "Legal invariant"))
+
+  (class :mda-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:mda-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mda-market-entry-compliance/provisionId)
+    (:required [:mda-market-entry-compliance/provisionId :mda-market-entry-compliance/statuteNumber :mda-market-entry-compliance/articleNumber :mda-market-entry-compliance/provisionText :mda-market-entry-compliance/effectiveDate :mda-market-entry-compliance/isAmended :mda-market-entry-compliance/governorId])
+    (:invariant "A ProcurementTender's deadlineDate MUST be strictly after its publicationDate, and no bid submission action may be recorded after the deadli")
+    (:meaning "Procurement invariant"))
+
+  (class :mda-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:mda-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mda-market-entry-compliance/phaseId)
+    (:required [:mda-market-entry-compliance/phaseId :mda-market-entry-compliance/phaseName :mda-market-entry-compliance/sequenceOrder :mda-market-entry-compliance/isMandatory :mda-market-entry-compliance/estimatedDurationDays :mda-market-entry-compliance/provisionId :mda-market-entry-compliance/factId])
+    (:invariant "A CultureFact's confidenceScore MUST be in the range [0.0, 1.0]; facts below 0.7 MUST NOT be surfaced to the MarketEntry-LLM advisor without")
+    (:meaning "Data-quality invariant"))
+
+  (class :mda-market-entry-compliance/CultureFact
+    (:extends [:kotoba/Resource])
+    (:implements [:mda-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mda-market-entry-compliance/factId)
+    (:required [:mda-market-entry-compliance/factId :mda-market-entry-compliance/factCategory :mda-market-entry-compliance/factContent :mda-market-entry-compliance/confidenceScore :mda-market-entry-compliance/sourceReference :mda-market-entry-compliance/lastVerified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A structured fact about Moldovan culture, language, or regulatory context used by the MarketEntry-LLM advisor."))
+
+  (relation :mda-market-entry-compliance/operatorBidsOnTender
+    (:from :mda-market-entry-compliance/OperatorEntity)
+    (:to :mda-market-entry-compliance/ProcurementTender)
+    (:foreign-key :mda-market-entry-compliance/operatorId))
+
+  (relation :mda-market-entry-compliance/governorAuditsOperator
+    (:from :mda-market-entry-compliance/ComplianceGovernor)
+    (:to :mda-market-entry-compliance/OperatorEntity)
+    (:foreign-key :mda-market-entry-compliance/governorId))
+
+  (relation :mda-market-entry-compliance/statuteGovernsPhase
+    (:from :mda-market-entry-compliance/StatuteProvision)
+    (:to :mda-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :mda-market-entry-compliance/provisionId))
+
+  (relation :mda-market-entry-compliance/cultureFactInformsPhase
+    (:from :mda-market-entry-compliance/CultureFact)
+    (:to :mda-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :mda-market-entry-compliance/factId))
+
+  (relation :mda-market-entry-compliance/governorEnforcesStatute
+    (:from :mda-market-entry-compliance/ComplianceGovernor)
+    (:to :mda-market-entry-compliance/StatuteProvision)
+    (:foreign-key :mda-market-entry-compliance/governorId))
+
+  (action :mda-market-entry-compliance/register-operator-entity
+    (:target :mda-market-entry-compliance/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new market-entry operator record with initial tax and business registration data."))
+
+  (action :mda-market-entry-compliance/run-interdiction-check
+    (:target :mda-market-entry-compliance/ComplianceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger an independent recomputation of interdiction-list membership for the target operator against Legea nr. 131/2015."))
+
+  (action :mda-market-entry-compliance/submit-tender-bid
+    (:target :mda-market-entry-compliance/ProcurementTender)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a bid submission by an operator for a specific public-procurement tender."))
+
+  (action :mda-market-entry-compliance/advance-market-entry-phase
+    (:target :mda-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition an operator's market-entry workflow to the next defined phase."))
+
+  (action :mda-market-entry-compliance/verify-culture-fact
+    (:target :mda-market-entry-compliance/CultureFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verify a cultural or regulatory fact and update its confidence score and timestamp."))
+
+)
