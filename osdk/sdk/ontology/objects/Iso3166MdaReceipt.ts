@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { ComplianceGovernor } from './ComplianceGovernor.js';
+import type { Iso3166MdaSchemeEntry } from './Iso3166MdaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteProvision {
+export namespace Iso3166MdaReceipt {
   export type PropertyKeys =
-    | 'articleNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isAmended'
-    | 'provisionId'
-    | 'provisionText'
-    | 'statuteNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly enforcingGovernors: $SingleLinkAccessor<ComplianceGovernor>;
-    readonly governedPhases: MarketEntryPhase.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166MdaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArticleNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly articleNumber: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace StatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAmended'
+     *   display name: 'ReceiptId'
      */
-    readonly isAmended: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly provisionId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionText'
+     *   display name: 'RootCid'
      */
-    readonly provisionText: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteNumber'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statuteNumber: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace StatuteProvision {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteProvision, StatuteProvision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MdaReceipt, Iso3166MdaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteProvision.Props = keyof StatuteProvision.Props,
-  > = $Osdk.Instance<StatuteProvision, OPTIONS, K>;
+    K extends keyof Iso3166MdaReceipt.Props = keyof Iso3166MdaReceipt.Props,
+  > = $Osdk.Instance<Iso3166MdaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteProvision.Props = keyof StatuteProvision.Props,
+    K extends keyof Iso3166MdaReceipt.Props = keyof Iso3166MdaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteProvision extends $ObjectTypeDefinition {
+export interface Iso3166MdaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteProvision';
-  primaryKeyApiName: 'provisionId';
+  apiName: 'Iso3166MdaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteProvision.ObjectSet;
-    props: StatuteProvision.Props;
-    linksType: StatuteProvision.Links;
-    strictProps: StatuteProvision.StrictProps;
-    requiredProps: 'provisionId';
-    apiName: 'StatuteProvision';
-    description: 'A legal provision from Moldovan statute (e.g. Legea nr. 131/2015, Hotărârea Guvernului nr. 1418) that governs market-entry compliance.';
-    displayName: 'Statutory Provision';
+    objectSet: Iso3166MdaReceipt.ObjectSet;
+    props: Iso3166MdaReceipt.Props;
+    linksType: Iso3166MdaReceipt.Links;
+    strictProps: Iso3166MdaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166MdaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-MDA.';
+    displayName: 'ISO3166-MDA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcingGovernors: $ObjectMetadata.Link<ComplianceGovernor, false>;
-      governedPhases: $ObjectMetadata.Link<MarketEntryPhase, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166MdaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provisionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArticleNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      articleNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAmended'
+       *   display name: 'ReceiptId'
        */
-      isAmended: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      provisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionText'
+       *   display name: 'RootCid'
        */
-      provisionText: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteNumber'
+       *   display name: 'SchemeEntryId'
        */
-      statuteNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteProvision';
+    rid: 'ri.Iso3166MdaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'provisionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteProvision = {
+export const Iso3166MdaReceipt = {
   type: 'object',
-  apiName: 'StatuteProvision',
+  apiName: 'Iso3166MdaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provisionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteProvision',
+    rid: 'ri.Iso3166MdaReceipt',
   },
-} satisfies StatuteProvision & { internalDoNotUseMetadata: { rid: string } } as StatuteProvision;
+} satisfies Iso3166MdaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166MdaReceipt;

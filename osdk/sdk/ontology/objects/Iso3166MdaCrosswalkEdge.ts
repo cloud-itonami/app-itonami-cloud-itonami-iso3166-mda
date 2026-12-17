@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorEntity } from './OperatorEntity.js';
+import type { Iso3166MdaConceptNode } from './Iso3166MdaConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcurementTender {
+export namespace Iso3166MdaCrosswalkEdge {
   export type PropertyKeys =
-    | 'budgetValueMoldovanLei'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'deadlineDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isElectronic'
-    | 'operatorId'
-    | 'publicationDate'
-    | 'tenderId'
-    | 'tenderTitle'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly biddingOperators: $SingleLinkAccessor<OperatorEntity>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166MdaConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetValueMoldovanLei'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly budgetValueMoldovanLei: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +58,9 @@ export namespace ProcurementTender {
     /**
      *   property status: active
      *
-     *   display name: 'DeadlineDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly deadlineDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace ProcurementTender {
     /**
      *   property status: active
      *
-     *   display name: 'IsElectronic'
+     *   display name: 'MappingRelation'
      */
-    readonly isElectronic: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly publicationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TenderId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly tenderId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TenderTitle'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly tenderTitle: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace ProcurementTender {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcurementTender, ProcurementTender.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MdaCrosswalkEdge, Iso3166MdaCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementTender.Props = keyof ProcurementTender.Props,
-  > = $Osdk.Instance<ProcurementTender, OPTIONS, K>;
+    K extends keyof Iso3166MdaCrosswalkEdge.Props = keyof Iso3166MdaCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166MdaCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementTender.Props = keyof ProcurementTender.Props,
+    K extends keyof Iso3166MdaCrosswalkEdge.Props = keyof Iso3166MdaCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcurementTender extends $ObjectTypeDefinition {
+export interface Iso3166MdaCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcurementTender';
-  primaryKeyApiName: 'tenderId';
+  apiName: 'Iso3166MdaCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcurementTender.ObjectSet;
-    props: ProcurementTender.Props;
-    linksType: ProcurementTender.Links;
-    strictProps: ProcurementTender.StrictProps;
-    requiredProps: 'tenderId';
-    apiName: 'ProcurementTender';
-    description: 'A public-sector tender published on MTender (achizitii.md) that an operator may bid on.';
-    displayName: 'Public Procurement Tender';
+    objectSet: Iso3166MdaCrosswalkEdge.ObjectSet;
+    props: Iso3166MdaCrosswalkEdge.Props;
+    linksType: Iso3166MdaCrosswalkEdge.Links;
+    strictProps: Iso3166MdaCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166MdaCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-MDA concepts to external registries.';
+    displayName: 'ISO3166-MDA Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface ProcurementTender extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      biddingOperators: $ObjectMetadata.Link<OperatorEntity, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166MdaConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tenderId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetValueMoldovanLei'
+       *   display name: 'CanonicalTargetId'
        */
-      budgetValueMoldovanLei: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +193,9 @@ export interface ProcurementTender extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeadlineDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      deadlineDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface ProcurementTender extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsElectronic'
+       *   display name: 'MappingRelation'
        */
-      isElectronic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TenderId'
+       *   display name: 'TargetConceptCode'
        */
-      tenderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TenderTitle'
+       *   display name: 'TargetSchemeCode'
        */
-      tenderTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface ProcurementTender extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcurementTender';
+    rid: 'ri.Iso3166MdaCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'tenderId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcurementTender = {
+export const Iso3166MdaCrosswalkEdge = {
   type: 'object',
-  apiName: 'ProcurementTender',
+  apiName: 'Iso3166MdaCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tenderId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcurementTender',
+    rid: 'ri.Iso3166MdaCrosswalkEdge',
   },
-} satisfies ProcurementTender & { internalDoNotUseMetadata: { rid: string } } as ProcurementTender;
+} satisfies Iso3166MdaCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166MdaCrosswalkEdge;
